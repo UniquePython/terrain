@@ -33,3 +33,16 @@ impl SplitMix64 {
         splitmix64(self.state)
     }
 }
+
+const INV_2_POWER_53: f64 = 1.0 / (1u64 << 53) as f64;
+
+impl SplitMix64 {
+    pub(crate) const fn next_f64(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 * INV_2_POWER_53
+    }
+
+    pub(crate) const fn next_u64_upto(&mut self, n: u64) -> u64 {
+        assert!(n != 0, "upper bound must not be 0");
+        self.next_u64() % n // Bias is neglible for my use case
+    }
+}
