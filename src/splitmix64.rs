@@ -5,7 +5,7 @@ const SHR1: u64 = 30;
 const SHR2: u64 = 27;
 const SHR3: u64 = 31;
 
-const fn splitmix64(mut z: u64) -> u64 {
+pub(crate) const fn splitmix64(mut z: u64) -> u64 {
     z = (z ^ (z >> SHR1)).wrapping_mul(MUL1);
     z = (z ^ (z >> SHR2)).wrapping_mul(MUL2);
     z ^ (z >> SHR3)
