@@ -11,20 +11,18 @@ pub(crate) fn normalize_to_u8(grid: &Grid<f64>) -> Grid<u8> {
             "grid contains non-finite value at ({x},{y})"
         );
 
-        if value > max {
-            max = value;
-        }
-
-        if value < min {
-            min = value;
-        }
+        max = max.max(value);
+        min = min.min(value);
     }
 
-    let byte = if min == max {
-        u8::MAX / 2
-    } else {
-        
-    };
+    let range = max - min;
 
-    todo!()
+    Grid::from_fn(grid.width(), grid.height(), |idx| {
+        if range == 0.0 {
+            u8::MAX / 2
+        } else {
+            let t = (grid[idx] - min) / range;
+            (t * u8::MAX as f64).round() as u8
+        }
+    })
 }
