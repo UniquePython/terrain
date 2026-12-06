@@ -1,5 +1,7 @@
+mod scaled;
 mod value;
 
+pub use scaled::Scaled;
 pub use value::ValueNoise;
 
 pub(crate) trait NoiseSource {
