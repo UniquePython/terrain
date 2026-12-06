@@ -34,7 +34,7 @@ impl SplitMix64 {
     }
 }
 
-const INV_2_POWER_53: f64 = 1.0 / (1u64 << 53) as f64;
+pub(crate) const INV_2_POWER_53: f64 = 1.0 / (1u64 << 53) as f64;
 
 impl SplitMix64 {
     pub(crate) const fn next_f64(&mut self) -> f64 {
