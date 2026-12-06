@@ -3,7 +3,7 @@ use std::ops::{Index, IndexMut};
 use crate::idx::Idx;
 
 #[derive(Debug, Clone)]
-pub(crate) struct Grid<T> {
+pub struct Grid<T> {
     width: usize,
     height: usize,
     data: Vec<T>,

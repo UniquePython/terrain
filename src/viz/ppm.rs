@@ -4,7 +4,7 @@ use std::path::Path;
 
 use crate::grid::Grid;
 
-pub(crate) fn write_p3(grid: &Grid<u8>, path: &Path) -> std::io::Result<()> {
+pub fn write_p3(grid: &Grid<u8>, path: &Path) -> std::io::Result<()> {
     let file = File::create(path)?;
     let mut writer = BufWriter::new(file);
 

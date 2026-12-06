@@ -17,12 +17,12 @@ fn lerp(a: f64, b: f64, t: f64) -> f64 {
     a + (b - a) * t
 }
 
-pub(crate) struct ValueNoise {
+pub struct ValueNoise {
     seed: u64,
 }
 
 impl ValueNoise {
-    pub(crate) const fn new(seed: u64) -> Self {
+    pub const fn new(seed: u64) -> Self {
         Self { seed }
     }
 }
