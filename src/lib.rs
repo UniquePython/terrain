@@ -1,4 +1,4 @@
 mod grid;
 mod idx;
-mod noisesource;
+mod noise;
 mod splitmix64;
