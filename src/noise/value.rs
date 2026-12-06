@@ -13,6 +13,10 @@ fn hash_to_signed_f64(bits: u64) -> f64 {
     unit * 2.0 - 1.0 // [-1, 1)
 }
 
+fn smoothstep(t: f64) -> f64 {
+    (t * t) * (3.0 - 2.0 * t)
+}
+
 fn lerp(a: f64, b: f64, t: f64) -> f64 {
     a + (b - a) * t
 }
@@ -49,8 +53,8 @@ impl NoiseSource for ValueNoise {
         let x1 = x0.checked_add(1).expect("x coordinate too large");
         let y1 = y0.checked_add(1).expect("y coordinate too large");
 
-        let fx = x - x0 as f64;
-        let fy = y - y0 as f64;
+        let fx = smoothstep(x - x0 as f64);
+        let fy = smoothstep(y - y0 as f64);
 
         let v00 = hash_to_signed_f64(hash_lattice_point(self.seed, x0, y0));
         let v01 = hash_to_signed_f64(hash_lattice_point(self.seed, x0, y1));
