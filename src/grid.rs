@@ -16,6 +16,14 @@ impl<T> Grid<T> {
         assert!(idx.y() < self.height, "y index out of bounds");
         idx.y() * self.width + idx.x()
     }
+
+    fn validate_dimensions(width: usize, height: usize) -> usize {
+        assert!(width != 0, "grid must have non-zero width");
+        assert!(height != 0, "grid must have non-zero height");
+        width
+            .checked_mul(height)
+            .expect("grid dimensions too large")
+    }
 }
 
 impl<T> Grid<T> {
@@ -23,16 +31,25 @@ impl<T> Grid<T> {
     where
         T: Clone,
     {
-        assert!(width != 0, "grid must have non-zero width");
-        assert!(height != 0, "grid must have non-zero height");
-        let capacity = width
-            .checked_mul(height)
-            .expect("grid dimensions too large");
+        Self {
+            width,
+            height,
+            data: vec![fill; Self::validate_dimensions(width, height)],
+        }
+    }
+
+    pub(crate) fn from_fn<F, I>(width: usize, height: usize, f: impl Fn(Idx) -> T) -> Self {
+        let mut data = Vec::with_capacity(Self::validate_dimensions(width, height));
+        for y in 0..height {
+            for x in 0..width {
+                data.push(f(Idx::new(x, y)));
+            }
+        }
 
         Self {
             width,
             height,
-            data: vec![fill; capacity],
+            data,
         }
     }
 
