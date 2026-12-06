@@ -38,7 +38,7 @@ impl<T> Grid<T> {
         }
     }
 
-    pub(crate) fn from_fn<F, I>(width: usize, height: usize, f: impl Fn(Idx) -> T) -> Self {
+    pub(crate) fn from_fn(width: usize, height: usize, f: impl Fn(Idx) -> T) -> Self {
         let mut data = Vec::with_capacity(Self::validate_dimensions(width, height));
         for y in 0..height {
             for x in 0..width {
